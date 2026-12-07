@@ -1,0 +1,16 @@
+GET /health -> 200 {"status":"ok","model_loaded":true}
+
+POST /predict [valid #1]
+  request : {"forecast_irradiance": 850, "cloud_cover": 20, "module_temperature": 45, "soiling_index": 5, "inverter_efficiency": 97, "available_capacity": 450, "shading_fraction": 3, "rain_expected": 0}
+  status  : 500
+  response: Internal Server Error
+
+POST /predict [valid #2]
+  request : {"forecast_irradiance": 300, "cloud_cover": 85, "module_temperature": 30, "soiling_index": 15, "inverter_efficiency": 92, "available_capacity": 250, "shading_fraction": 25, "rain_expected": 1}
+  status  : 500
+  response: Internal Server Error
+
+POST /predict [INVALID (irradiance<0, efficiency>99)]
+  request : {"forecast_irradiance": -50, "cloud_cover": 20, "module_temperature": 45, "soiling_index": 5, "inverter_efficiency": 99.5, "available_capacity": 450, "shading_fraction": 3, "rain_expected": 0}
+  status  : 422
+  response: {"detail":[{"type":"greater_than_equal","loc":["body","forecast_irradiance"],"msg":"Input should be greater than or equal to 0","input":-50,"ctx":{"ge":0.0}},{"type":"less_than_equal","loc":["body","inverter_efficiency"],"msg":"Input should be less than or equal to 99","input":99.5,"ctx":{"le":99.0}}]}

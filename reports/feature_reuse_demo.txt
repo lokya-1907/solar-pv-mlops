@@ -1,0 +1,3 @@
+REUSE 1 - model trained straight from feature_store file, test metrics: {'rmse': 8.301, 'mae': 6.391, 'r2': 0.967}
+REUSE 2 - max |stored feature - online FeatureBuilder feature| over 1200 rows x 20 features = 1.14e-13
+REUSE 3 - pipeline.predict == manual (features -> scaler -> model): True

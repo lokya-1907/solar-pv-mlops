@@ -1,0 +1,62 @@
+{
+  "feature_view": "solar_pv_v1",
+  "feature_set": "FS_D_logs",
+  "entity_key": "record_id",
+  "raw_features": [
+    "forecast_irradiance",
+    "cloud_cover",
+    "module_temperature",
+    "soiling_index",
+    "inverter_efficiency",
+    "available_capacity",
+    "shading_fraction",
+    "rain_expected"
+  ],
+  "derived_features": {
+    "effective_irradiance": "irradiance * (1 - cloud_cover/100)  [W/m2 reaching modules]",
+    "temp_excess": "max(module_temperature - 25, 0)  [degC above STC]",
+    "soil_shade_loss": "1 - (1 - soiling/100)*(1 - shading/100)  [combined optical loss]",
+    "capacity_irradiance_kw": "available_capacity * irradiance/1000  [nameplate-scaled irradiance]",
+    "capacity_inverter_kw": "available_capacity * inverter_efficiency/100  [AC-capable capacity]",
+    "log_eff_irradiance": "log(effective_irradiance + 1)",
+    "log_capacity_irradiance": "log(capacity_irradiance_kw + 1)",
+    "log_clear_fraction": "log(1.05 - cloud_cover/100)",
+    "log_temp_headroom": "log(1.2 - (module_temperature-20)/55)",
+    "log_soil_headroom": "log(1.2 - soiling/100)",
+    "log_shade_headroom": "log(1.2 - shading/100)",
+    "log_inverter_eff": "log(inverter_efficiency/100)"
+  },
+  "target": "solar_output_kw",
+  "file": "features_v1.csv",
+  "rows": 1200,
+  "transform_code": "solarpv/features.py::FeatureBuilder",
+  "available_feature_sets": {
+    "FS_A_raw": [],
+    "FS_B_basic": [
+      "effective_irradiance",
+      "temp_excess",
+      "soil_shade_loss"
+    ],
+    "FS_C_capacity": [
+      "effective_irradiance",
+      "temp_excess",
+      "soil_shade_loss",
+      "capacity_irradiance_kw",
+      "capacity_inverter_kw"
+    ],
+    "FS_D_logs": [
+      "effective_irradiance",
+      "temp_excess",
+      "soil_shade_loss",
+      "capacity_irradiance_kw",
+      "capacity_inverter_kw",
+      "log_eff_irradiance",
+      "log_capacity_irradiance",
+      "log_clear_fraction",
+      "log_temp_headroom",
+      "log_soil_headroom",
+      "log_shade_headroom",
+      "log_inverter_eff"
+    ]
+  }
+}

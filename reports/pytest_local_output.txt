@@ -1,0 +1,13 @@
+SKIP module tests/test_api.py fastapi
+PASS test_feature_store_matches_online_transform
+PASS test_frozen_model_predicts_nonnegative_and_sane
+PASS test_generator_is_deterministic
+PASS test_no_target_leakage_in_features
+PASS test_predict_cli_roundtrip
+PASS test_raw_datasets_schema_and_sizes
+PASS test_invalid_efficiency_above_99_rejected
+PASS test_invalid_negative_irradiance_rejected
+PASS test_missing_field_rejected
+PASS test_valid_boundary_efficiency_99_accepted
+PASS test_valid_input_accepted
+11 passed 0 failed 1 skipped modules

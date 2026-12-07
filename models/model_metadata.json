@@ -1,0 +1,76 @@
+{
+  "frozen": true,
+  "model_name": "solar-pv-ac-output",
+  "selected_candidate": "glm_log_link",
+  "algorithm": "glm_log_link",
+  "feature_set": "FS_D_logs",
+  "estimator_params": {
+    "alpha": 10.0,
+    "fit_intercept": true,
+    "link": "log",
+    "max_iter": 5000,
+    "power": 0,
+    "solver": "lbfgs",
+    "tol": 0.0001,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "trained_on": "V1+V2 train+validation (80%)",
+  "selection_rule": "lowest pooled validation RMSE; locked test used once after selection",
+  "validation_metrics_train_only_fit": {
+    "rmse": 9.009947959381737,
+    "mae": 7.318674559477998,
+    "r2": 0.9671268798668007,
+    "rmse_V1": 8.838818484501711,
+    "rmse_V2": 9.342808051563678
+  },
+  "test_metrics_final": {
+    "V1": {
+      "rmse": 7.499907184124182,
+      "mae": 5.864970550155604,
+      "r2": 0.9773689923312776,
+      "n": 160
+    },
+    "V2": {
+      "rmse": 9.780503319938301,
+      "mae": 7.612842210962489,
+      "r2": 0.8975210444184003,
+      "n": 80
+    },
+    "pooled": {
+      "rmse": 8.329775121660031,
+      "mae": 6.447594437091232,
+      "r2": 0.9664566074492174,
+      "n": 240
+    }
+  },
+  "test_metrics_baseline_ridge": {
+    "V1": {
+      "rmse": 16.66204676745489,
+      "mae": 12.273085434422779,
+      "r2": 0.888301121538839,
+      "n": 160
+    },
+    "V2": {
+      "rmse": 13.783668899084514,
+      "mae": 10.632314582781337,
+      "r2": 0.7964636671445215,
+      "n": 80
+    },
+    "pooled": {
+      "rmse": 15.7611033167235,
+      "mae": 11.726161817208963,
+      "r2": 0.8799081147468639,
+      "n": 240
+    }
+  },
+  "data_sha256": {
+    "V1": "2091ade986782db3866272b68e31f331e9d6d0c6d671b735cf6d44016b4a2641",
+    "V2": "fc3ac800831a88f75ff37d4a2e448f35c6a04fda5d09d81d517251339d07986c"
+  },
+  "model_sha256": "bd0f95657265041dafb60fc8e97131f90e166f2a40fad5a952b14c3569a1a8b6",
+  "sklearn": "1.9.1",
+  "python": "3.13.14",
+  "created": "2026-12-07 15:28:46",
+  "mlflow": {}
+}

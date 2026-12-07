@@ -1,0 +1,16 @@
+# Core (versions the frozen model was built and verified with)
+numpy==2.5.4
+pandas==3.0.6
+scikit-learn==1.9.1
+scipy==1.18.1
+joblib==1.6.0
+matplotlib==3.11.2
+reportlab==5.0.1
+# MLOps / serving (not executed in the offline build sandbox; install from PyPI)
+mlflow>=2.14
+prefect>=2.19
+fastapi>=0.110
+uvicorn>=0.29
+httpx>=0.27
+requests>=2.31
+pytest>=8.0
